@@ -13,4 +13,5 @@ public:
     void startContainer(const std::string &id);
     void stopContainer(const std::string &id);
     void listContainers() const;
+    std::shared_ptr<Container> getContainer(const std::string &id);
 };

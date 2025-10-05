@@ -59,3 +59,14 @@ void ContainerManager::listContainers() const
                   << std::endl;
     }
 }
+
+std::shared_ptr<Container> ContainerManager::getContainer(const std::string &id)
+{
+    auto it = containers.find(id);
+    if (it != containers.end())
+    {
+        return it->second;
+    }
+    Logger::error("Container not found: " + id);
+    return nullptr;
+}
